@@ -4,29 +4,28 @@ import * as dotenv from 'dotenv';
 
 export type AirtableRecord = {
   id: string;
-  [key: string]: any;
-}
+  [key: string]: unknown;
+};
 
 export type AirtableConfig = {
   maxRecords: number;
   view?: string;
-}
+};
 
 export default async (event: Request, context: Context) => {
-  dotenv.config();
-  const {
-    algoliaID, base, table,
-  } = context.params;
+  // Load the Airtable tokens from the .env file the vault plugin writes at build time.
+  dotenv.config({ quiet: true });
+  const { algoliaID, base, table } = context.params;
   const [algoliaIDDecode, baseDecode, tableDecode] = [
     decodeURIComponent(algoliaID),
     decodeURIComponent(base),
     decodeURIComponent(table),
   ];
   const airtable = new Airtable({ apiKey: process.env[`${algoliaIDDecode}_PAC`] }).base(baseDecode);
-  const airtableConfig:AirtableConfig = {
+  const airtableConfig: AirtableConfig = {
     maxRecords: 5000, // Current limit for Airtable API due to 10s function timeout and 500/req/second limit.
   };
-  const data:AirtableRecord[] = [];
+  const data: AirtableRecord[] = [];
 
   // Optional view parameter.
   if (context.params.view) {
