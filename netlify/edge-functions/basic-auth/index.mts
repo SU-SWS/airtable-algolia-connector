@@ -7,8 +7,8 @@ export default async (request: Request, context: Context) => {
   // Validate basic auth credentials.
   if (authheads) {
     const [type, credentials] = authheads.split(' ');
-    const username = Netlify.env.get(`BASIC_USER`);
-    const password = Netlify.env.get(`BASIC_PASS`);
+    const username = Netlify.env.get('BASIC_USER');
+    const password = Netlify.env.get('BASIC_PASS');
 
     // base64 encode the username and password
     const encoded = btoa(`${username}:${password}`);
@@ -26,7 +26,6 @@ export default async (request: Request, context: Context) => {
     status: 401,
   });
 
-  // eslint-disable-next-line consistent-return
   return response;
 };
 

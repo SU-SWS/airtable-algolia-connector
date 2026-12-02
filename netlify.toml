@@ -6,6 +6,14 @@
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 
+# FUNCTIONS
+# ##############################################################################
+[functions]
+  # The vault plugin writes secrets to .env during the build. Bundle that file
+  # with the functions so dotenv can load the Airtable tokens at runtime.
+  # (netlify-plugin-vault-variables v3+ no longer adds this for us.)
+  included_files = [".env"]
+
 # PLUGINS
 # ##############################################################################
 [[plugins]]

@@ -6,8 +6,9 @@
   "scripts": {
     "vault": "netlify-plugin-vault-variables",
     "vault:local": "NODE_ENV=development netlify-plugin-vault-variables",
-    "lint": "eslint \"netlify/**/*.{ts,tsx,js,jsx,mts}\"",
-    "lint:fix": "eslint \"netlify/**/*.{ts,tsx,js,jsx,mts}\" --quiet --fix"
+    "lint": "eslint \"netlify/**/*.{ts,mts,js,mjs}\"",
+    "lint:fix": "eslint \"netlify/**/*.{ts,mts,js,mjs}\" --quiet --fix",
+    "typecheck": "tsc"
   },
   "repository": {
     "type": "git",
@@ -20,22 +21,21 @@
   },
   "homepage": "https://github.com/SU-SWS/airtable-algolia-connector#readme",
   "dependencies": {
-    "@netlify/edge-functions": "^2.3.0",
-    "@netlify/functions": "^2.4.1",
+    "@netlify/edge-functions": "^4.0.4",
+    "@netlify/functions": "^6.1.2",
     "airtable": "^0.12.2",
-    "dotenv": "^16.3.1"
+    "dotenv": "^18.0.10"
   },
   "optionalDependencies": {
-    "netlify-cli": "^17.14.0"
+    "netlify-cli": "^27.22.0"
   },
   "devDependencies": {
-    "@types/node": "^20.11.2",
-    "@typescript-eslint/eslint-plugin": "^6.19.0",
-    "@typescript-eslint/parser": "^6.19.0",
-    "eslint": "^8.56.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-standard": "^17.1.0",
-    "netlify-plugin-vault-variables": "^1.0.7",
-    "typescript": "^5.3.3"
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "netlify-plugin-vault-variables": "^3.0.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
